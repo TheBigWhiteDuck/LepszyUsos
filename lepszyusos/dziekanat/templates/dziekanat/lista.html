@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Moje wiadomości | LepszyUSOS{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h4 mb-0"><i class="bi bi-clock-history me-1"></i>Moje wiadomości do dziekanatu</h1>
+    <a class="btn btn-primary btn-sm" href="{% url 'dziekanat_napisz' %}"><i class="bi bi-envelope me-1"></i>Napisz nową</a>
+</div>
+{% if wiadomosci %}
+<div class="list-group shadow-sm">
+    {% for w in wiadomosci %}
+    <a href="{% url 'dziekanat_szczegoly' w.pk %}" class="list-group-item list-group-item-action">
+        <div class="d-flex justify-content-between flex-wrap gap-2">
+            <strong>{{ w.temat }}</strong>
+            <small class="text-muted">{{ w.data_wyslania|date:'d.m.Y H:i' }}</small>
+        </div>
+        <div class="small mt-1">
+            <span class="badge text-bg-secondary">{{ w.get_powod_display }}</span>
+            {% if w.wyslano %}<span class="badge text-bg-success">wysłano</span>{% else %}<span class="badge text-bg-warning">nie wysłano</span>{% endif %}
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card shadow-sm"><div class="card-body text-center text-muted py-5">
+    Nie wysłałeś jeszcze żadnej wiadomości.<br>
+    <a class="btn btn-primary mt-3" href="{% url 'dziekanat_napisz' %}">Napisz do dziekanatu</a>
+</div></div>
+{% endif %}
+{% endblock %}

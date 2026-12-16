@@ -92,7 +92,24 @@ Opis dotyczy tego, co działa teraz: konta, logowanie, profil i panel admina. Ku
 | `/konto/rejestracja/` | zakładanie konta studenta lub prowadzącego | nie | niezalogowani (zalogowany trafia na stronę główną) |
 | `/konto/logout/` | wylogowanie, tylko metodą POST (przycisk „Wyloguj” w menu) | tak | każdy zalogowany |
 | `/konto/profil/` | dane zalogowanego użytkownika, informacja o oczekiwaniu na zatwierdzenie | tak | każdy zalogowany; niezalogowany jest przekierowany na logowanie |
+| `/dziekanat/` | lista moich wiadomości do dziekanatu, z przejściem do szczegółów | tak | każdy zalogowany, widzi tylko swoje |
+| `/dziekanat/napisz/` | formularz wiadomości do dziekanatu (powód, temat, treść) | tak | każdy zalogowany |
+| `/dziekanat/<id>/` | szczegóły jednej wiadomości | tak | tylko nadawca (cudza wiadomość daje 404) |
 | `/admin/` | panel administratora Django | tak | tylko administrator (`is_staff`); inni są przekierowani na logowanie panelu |
+
+## Kontakt z dziekanatem (e-mail przez Ethereal)
+
+Zalogowany użytkownik (student, prowadzący, admin) może z panelu na stronie głównej napisać do dziekanatu. Wybiera jeden z 6 powodów (tok studiów, zaświadczenia, stypendia i opłaty, oceny, plan zajęć i zapisy, inne), wpisuje temat (5-150 znaków) i treść (20-3000 znaków). Dane nadawcy są brane z konta.
+
+Wiadomość zapisuje się w bazie (historia w „Moje wiadomości”, wszystkie widać też w panelu admina) i jest wysyłana e-mailem na adres `dziekanat@lepszyusos.pl` przez testowy serwer SMTP [Ethereal](https://ethereal.email). Ethereal przyjmuje maile, ale nikomu ich nie dostarcza, więc nadaje się do pokazania działania wysyłki.
+
+Konfiguracja:
+1. Na https://ethereal.email kliknij **Create Ethereal Account** i zapisz login oraz hasło.
+2. Skopiuj `lepszyusos/.env.example` jako `lepszyusos/.env` (obok `manage.py`) i wpisz te dane. Plik `.env` jest w `.gitignore`.
+3. Uruchom ponownie `runserver`.
+4. Wysłane wiadomości zobaczysz na https://ethereal.email/messages po zalogowaniu na konto Ethereal.
+
+Bez pliku `.env` wysyłka nie jest potrzebna: treść maila wypisze się w terminalu, w którym działa `runserver`.
 
 ## Zabezpieczenia dla kolejnych widoków
 

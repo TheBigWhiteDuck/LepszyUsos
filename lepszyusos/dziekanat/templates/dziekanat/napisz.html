@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Napisz do dziekanatu | LepszyUSOS{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h1 class="h4 mb-0"><i class="bi bi-envelope me-1"></i>Napisz do dziekanatu</h1>
+            <a class="btn btn-outline-primary btn-sm" href="{% url 'dziekanat_lista' %}"><i class="bi bi-clock-history me-1"></i>Moje wiadomości</a>
+        </div>
+        <div class="card shadow-sm">
+            <div class="card-body p-4">
+                <div class="bg-light rounded p-3 mb-4 small">
+                    <div class="text-muted mb-1">Nadawca (z Twojego konta)</div>
+                    <strong>{{ user.get_full_name|default:user.username }}</strong>
+                    &middot; {{ user.email|default:'brak e-maila' }}
+                    {% if user.nr_albumu %}&middot; nr albumu {{ user.nr_albumu }}{% endif %}
+                </div>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}{% include '_form_field.html' %}{% endfor %}
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Wyślij</button>
+                        <a class="btn btn-link" href="{% url 'home' %}">Anuluj</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

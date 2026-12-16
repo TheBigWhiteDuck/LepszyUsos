@@ -18,4 +18,13 @@
     <a class="btn btn-primary" href="{% url 'mapa_zajec' %}"><i class="bi bi-calendar3-week me-1"></i>Mapa blokowa zajęć</a>
 </div>
 {% endif %}
+
+{% if user.is_authenticated %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h2 class="h3 fw-semibold">Kontakt z dziekanatem</h2>
+    <p class="lead">Napisz do dziekanatu w sprawie studiów, zaświadczeń, stypendiów czy ocen.</p>
+    <a class="btn btn-primary me-2" href="{% url 'dziekanat_napisz' %}"><i class="bi bi-envelope me-1"></i>Napisz do dziekanatu</a>
+    <a class="btn btn-outline-primary" href="{% url 'dziekanat_lista' %}"><i class="bi bi-clock-history me-1"></i>Moje wiadomości</a>
+</div>
+{% endif %}
 {% endblock %}

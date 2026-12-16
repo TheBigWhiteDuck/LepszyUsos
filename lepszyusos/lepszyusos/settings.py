@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -41,6 +42,7 @@ INSTALLED_APPS = [
     # aplikacje projektu
     'accounts',
     'kursy',
+    'dziekanat',
 ]
 
 MIDDLEWARE = [
@@ -134,3 +136,32 @@ AUTH_USER_MODEL = 'accounts.User'
 LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'home'
 LOGOUT_REDIRECT_URL = 'home'
+
+
+# Poczta (wiadomości do dziekanatu)
+# Dane logowania do Ethereal są w pliku .env obok manage.py (plik jest w .gitignore,
+# wzór w .env.example). Bez .env wiadomości wypisują się w terminalu zamiast wysyłki.
+def _wczytaj_env(plik):
+    if not plik.exists():
+        return
+    for linia in plik.read_text(encoding='utf-8').splitlines():
+        linia = linia.strip()
+        if linia and not linia.startswith('#') and '=' in linia:
+            klucz, wartosc = linia.split('=', 1)
+            os.environ.setdefault(klucz.strip(), wartosc.strip().strip('"').strip("'"))
+
+
+_wczytaj_env(BASE_DIR / '.env')
+
+EMAIL_HOST = os.environ.get('EMAIL_HOST', 'smtp.ethereal.email')
+EMAIL_PORT = int(os.environ.get('EMAIL_PORT', 587))
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+EMAIL_TIMEOUT = 15
+EMAIL_BACKEND = (
+    'django.core.mail.backends.smtp.EmailBackend' if EMAIL_HOST_USER
+    else 'django.core.mail.backends.console.EmailBackend'
+)
+DEFAULT_FROM_EMAIL = 'LepszyUSOS <no-reply@lepszyusos.pl>'
+DZIEKANAT_EMAIL = os.environ.get('DZIEKANAT_EMAIL', 'dziekanat@lepszyusos.pl')

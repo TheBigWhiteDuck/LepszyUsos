@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h1 class="h2 fw-semibold mb-1">Wnioski i pliki</h1>
+            <p class="text-muted mb-0">Dokumenty i formularze dostępne do pobrania</p>
+        </div>
+        <a class="btn btn-outline-secondary" href="{% url 'home' %}"><i class="bi bi-arrow-left me-1"></i>Strona główna</a>
+    </div>
+
+    {% if dokumenty %}
+        <div class="list-group">
+            {% for dok in dokumenty %}
+                <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-3 py-3">
+                    <div>
+                        <div class="fw-semibold">{{ dok.tytul }}</div>
+                        {% if dok.opis %}
+                            <div class="text-muted small">{{ dok.opis }}</div>
+                        {% endif %}
+                    </div>
+                    <a class="btn btn-sm btn-primary" href="{{ dok.plik.url }}" download>
+                        <i class="bi bi-download me-1"></i>Pobierz
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-0">Brak udostępnionych wniosków i plików.</div>
+    {% endif %}
+</div>
+{% endblock %}

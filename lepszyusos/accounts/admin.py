@@ -34,3 +34,11 @@ class ZajeciaAdmin(admin.ModelAdmin):
     list_display = ('przedmiot', 'grupa', 'typ', 'dzien', 'godzina_od', 'godzina_do', 'sala', 'prowadzacy')
     list_filter = ('grupa', 'dzien', 'typ')
     search_fields = ('przedmiot', 'prowadzacy', 'sala', 'grupa__nazwa')
+
+from .models import Grupa, PlikDokument, User, Zajecia
+
+
+@admin.register(PlikDokument)
+class PlikDokumentAdmin(admin.ModelAdmin):
+    list_display = ('tytul', 'dodano', 'plik')
+    search_fields = ('tytul', 'opis')

@@ -9,4 +9,5 @@ urlpatterns = [
     path('rejestracja/', views.rejestracja, name='rejestracja'),
     path('profil/', views.profil, name='profil'),
     path('mapa-zajec/', views.mapa_zajec, name='mapa_zajec'),
+    path('wnioski-i-pliki/', views.wnioski_pliki, name='wnioski_pliki'),
 ]

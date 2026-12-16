@@ -99,3 +99,17 @@ class Zajecia(models.Model):
 
     def __str__(self):
         return f'{self.przedmiot} ({self.get_dzien_display()} {self.godzina_od:%H:%M}-{self.godzina_do:%H:%M})'
+
+class PlikDokument(models.Model):
+    tytul = models.CharField('tytuł / nazwa wniosku', max_length=150)
+    opis = models.CharField('krótki opis', max_length=255, blank=True)
+    plik = models.FileField('plik', upload_to='wnioski/')
+    dodano = models.DateTimeField('data dodania', auto_now_add=True)
+
+    class Meta:
+        verbose_name = 'wniosek / plik'
+        verbose_name_plural = 'wnioski i pliki'
+        ordering = ['-dodano', 'tytul']
+
+    def __str__(self):
+        return self.tytul

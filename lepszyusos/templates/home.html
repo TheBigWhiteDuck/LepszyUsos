@@ -18,4 +18,12 @@
     <a class="btn btn-primary" href="{% url 'mapa_zajec' %}"><i class="bi bi-calendar3-week me-1"></i>Mapa blokowa zajęć</a>
 </div>
 {% endif %}
+
+{% if user.is_authenticated %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+    <h2 class="h3 fw-semibold">Wnioski i pliki</h2>
+    <p class="lead">Przeglądaj swoje wnioski i pliki związane z przebiegiem studió<wbr></wbr>.</p>
+    <a class="btn btn-primary" href="{% url 'wnioski_pliki' %}"><i class="bi bi-file-earmark-text me-1"></i>Wnioski i pliki</a>
+</div>
+{% endif %}
 {% endblock %}

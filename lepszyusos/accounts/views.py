@@ -7,8 +7,7 @@ from django.shortcuts import redirect, render
 from datetime import time
 from types import SimpleNamespace
 from .forms import LogowanieForm, RejestracjaForm
-from .models import Zajecia, Grupa
-
+from .models import Zajecia, Grupa, PlikDokument
 class LogowanieView(LoginView):
     template_name = 'accounts/login.html'
     authentication_form = LogowanieForm
@@ -118,3 +117,7 @@ def mapa_zajec(request):
         },
     )
     
+@login_required
+def wnioski_pliki(request):
+    dokumenty = PlikDokument.objects.all()
+    return render(request, 'accounts/wnioski_pliki.html', {'dokumenty': dokumenty})
